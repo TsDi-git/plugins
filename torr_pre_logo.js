@@ -4,7 +4,7 @@
     if (window.lampa_custom_torrserver_preload) return;
     window.lampa_custom_torrserver_preload = true;
 
-    // Р”РѕРїРѕРјС–Р¶РЅР° С„СѓРЅРєС†С–СЏ РґР»СЏ РѕС‚СЂРёРјР°РЅРЅСЏ Р»РѕРєР°Р»С–Р·РѕРІР°РЅРѕРіРѕ СЃР»РѕРІР° "РџС–СЂРё / Peers"
+    // Допоміжна функція для отримання локалізованого слова "Піри / Peers"
     function getPeersLabel(lang) {
         if (Lampa.Lang && Lampa.Lang.translate) {
             var translated = Lampa.Lang.translate('torrents_peers') || Lampa.Lang.translate('peers');
@@ -12,12 +12,12 @@
                 return translated;
             }
         }
-        if (lang === 'uk') return '\u041f\u0456\u0440\u0438'; // РџС–СЂРё
-        if (lang === 'ru') return '\u041f\u0438\u0440\u044b'; // РџРёСЂС‹
+        if (lang === 'uk') return '\u041f\u0456\u0440\u0438'; // Піри
+        if (lang === 'ru') return '\u041f\u0438\u0440\u044b'; // Пиры
         return 'Peers';
     }
 
-    // 1. Р РµС”СЃС‚СЂСѓС”РјРѕ СЂРѕР·РґС–Р» С– РїР°СЂР°РјРµС‚СЂ Р· Unicode-С‚РµРєСЃС‚РѕРј
+    // 1. Реєструємо розділ і параметр з Unicode-текстом
     if (Lampa.SettingsApi) {
         Lampa.SettingsApi.addComponent({
             component: 'torr_logo_settings',
@@ -47,7 +47,7 @@
         });
     }
 
-    // 2. РђРґР°РїС‚РёРІРЅС– СЃС‚РёР»С– РѕРІРµСЂР»РµСЋ (СЃСѓРјС–СЃРЅС– Р· Safari iOS)
+    // 2. Адаптивні стилі оверлею (сумісні з Safari iOS)
     var style = document.createElement('style');
     style.innerHTML = '' +
         '@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap");' +
@@ -152,7 +152,7 @@
         '}';
     document.head.appendChild(style);
 
-    // Р¤СѓРЅРєС†С–СЏ СѓРїСЂР°РІР»С–РЅРЅСЏ РєРµС€РµРј (СЂРѕС‚Р°С†С–СЏ Р· Р»С–РјС–С‚РѕРј Сѓ 50 РµР»РµРјРµРЅС‚С–РІ)
+    // Функція управління кешем (ротація з лімітом у 50 елементів)
     function saveLogoToCache(key, value) {
         var cacheListKey = 'ts_preload_logo_keys_list';
         var keys = Lampa.Storage.get(cacheListKey, []);
@@ -172,7 +172,7 @@
         Lampa.Storage.set(key, value);
     }
 
-    // 3. Р¤РѕРЅРѕРІРёР№ СЃР»СѓС…Р°С‡ РєР°СЂС‚РєРё (РєРµС€СѓРІР°РЅРЅСЏ Р»РѕРіРѕС‚РёРїР° Р· Р°РІС‚РѕРѕС‡РёС‰РµРЅРЅСЏРј)
+    // 3. Фоновий слухач картки (кешування логотипа з автоочищенням)
     Lampa.Listener.follow("full", function(ev) {
         if (ev.type !== "complite" || !ev.data || !ev.data.movie) return;
 
@@ -218,7 +218,7 @@
         });
     });
 
-    // 4. Р†РЅС‚РµРіСЂР°С†С–СЏ TorrServer
+    // 4. Інтеграція TorrServer
     function tsIP(){
         return (!!Lampa.Torserver && !!Lampa.Torserver.ip)
             ? Lampa.Torserver.ip()
@@ -305,7 +305,7 @@
         };
     }
 
-    // 5. Р’С–РґРѕР±СЂР°Р¶РµРЅРЅСЏ РїРµСЂРµРґР·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ
+    // 5. Відображення передзавантаження
     function preload(data) {
         var u = parseUrl(data.url);
         if (!u.arg.link) return lampaPlay(data);
